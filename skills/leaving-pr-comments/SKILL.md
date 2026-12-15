@@ -11,7 +11,7 @@ and this footer, on its own line:
 ```md
 Actual comment here.
 
-_Co-written with Claude Code_
+_Co-written with Claude_
 ```
 
 Keep it to that one footer. Do not add a note callout, horizontal rule,
