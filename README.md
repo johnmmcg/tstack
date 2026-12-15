@@ -4,8 +4,8 @@ The agent skills I use every day, cleaned up so anyone can use them.
 
 This fork runs on Claude alone: every reviewer is a Claude subagent, so one
 Claude subscription is all it needs. Upstream
-([t3dotgg/tstack](https://github.com/t3dotgg/tstack)) mixes in GPT and Gemini
-reviewers and supports Codex. Some skills use
+([t3dotgg/tstack](https://github.com/t3dotgg/tstack)) mixes in reviewers from other
+providers and supports other harnesses. Some skills use
 [T3 Code](https://github.com/pingdotgg/t3code) features when they are
 available and fall back to Claude Code's native tools when they are not.
 
@@ -26,9 +26,12 @@ available and fall back to Claude Code's native tools when they are not.
 Some skills call others. Install the ones they need too:
 
 - `full-send` uses `review-loop`, `file-pr`, and `babysit-pr`.
-- `full-stop` uses `full-send`.
+- `full-stop` uses `babysit-pr`.
 - `takeover` uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
 - `file-pr`, `babysit-pr`, and `modernize` use `leaving-pr-comments`.
+
+Upstream's `catch-up` skill is left out: John's own skills repo has a
+`catch-up`, and both would install to `~/.claude/skills/catch-up`.
 
 ## Install
 
