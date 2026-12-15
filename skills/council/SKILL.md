@@ -5,15 +5,12 @@ description: Trigger this if the user says 'council'.
 
 # Council
 
-Before an audit, address outstanding PR comments, fix known issues, and run
-relevant checks. Give council the updated implementation; do not defer known
-fixes until reviews return. If the user wants to discard the implementation
-and explore new ideas, skip fixes to code being replaced.
+Before auditing, address outstanding PR comments, fix known issues, and run
+checks (skip fixes to code being replaced).
 
-Bring in three delegates to help with the user's request, usually for review
-or feedback. This fork is Claude-only, so the council is three Claude models:
-Opus, Fable, and Sonnet. If the user's instructions name council members, use
-those.
+Run three read-only delegates in parallel. This fork is Claude-only, so the
+council is three Claude models at high effort: Opus, Fable, and Sonnet, or
+whichever Claude models the user names.
 
 Three Claude models share more blind spots than three providers would, so give
 each one a lens as well as the shared request:
@@ -29,21 +26,29 @@ Each delegate still reports anything serious outside its lens.
 
 Start them with the Agent tool, all three in one message so they run in
 parallel: `subagent_type: "general-purpose"`, `model: "opus"` / `"fable"` /
-`"sonnet"`, `run_in_background: false`. Do not use a fork; forks inherit your
-context and your conclusions. In T3 Code, use the same native Agent tool (a
-Claude child needs no `delegate_task`). If a model is unavailable, report it
-instead of substituting.
+`"sonnet"`, `effort: "high"`. Do not use a fork; forks inherit your context and
+your conclusions. In T3 Code, the same native Agent tool works (a Claude child
+needs no `delegate_task`). If a model is unavailable, report it instead of
+substituting.
 
-Give each delegate the request and relevant context. For review or feedback,
-keep their work read-only. Collect their responses and summarize the useful
-findings, disagreements, and recommended next steps.
+For code reviews or `council N`, ask each delegate for a score out of 10. Tell
+them to flag low-value or redundant tests and not deduct points for missing
+permanent tests on narrow fixes or UI polish when proof is provided.
 
-For a code review, ask each delegate for a score out of 10.
-Count each full review pass as one round.
-A fresh review after fixes starts a new round.
+## Running rounds
 
-If the work ends in a pull request, put the results in the PR description.
-Put this section before the model and harness line at the end:
+- Verify each delegate's findings against the code as results arrive, but do
+  not edit files until all delegates finish the round.
+- Fix real bugs and run fresh rounds until every delegate hits `N/10` (or is
+  satisfied).
+- Fight scope creep: never add tests or helpers just to chase nits or higher
+  scores. If the PR size starts to grow meaningfully from review changes, stop
+  immediately and check with the user.
+
+## Reporting
+
+Report all results in the thread. If a PR is open, edit the PR description (do
+not post a comment) to place this table before the final attribution line:
 
 ```markdown
 ## Council review
@@ -57,13 +62,4 @@ Rounds: 2
 | Claude Sonnet (reader) | 7/10 | 9/10 |
 ```
 
-If a delegate gives no score, write `no score`. Do not invent one.
-If the PR is open, edit the description. Do not post a comment for this.
-If there is no PR, put the same results in the final reply only.
-
-If you agree with their recommendations, make the changes and request a fresh
-review after. Continue this process until all delegates are satisfied with the
-outcome.
-
-Do not let repeated reviews result in scope creep. It is your job to fight to
-keep scope limited.
+Write `no score` if a delegate omits one; never invent a score.
