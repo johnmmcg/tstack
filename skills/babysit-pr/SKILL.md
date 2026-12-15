@@ -14,7 +14,12 @@ Never write your own polling or `sleep` loop. Use one watcher per PR:
   handing off, blocking, or asking the user a question. Only the thread that
   owns the PR watches it: a delegated child (a reviewer, a review-loop round,
   any subagent or `delegate_task` child) never calls `watch_pull_request`.
-- **Outside T3 Code:** Run `scripts/pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]`
+- **In the Claude desktop app** (`mcp__ccd_pr__*` tools): Handle current checks
+  and comments first, then call `get_status` and, if it names another PR or
+  none, `bind_pr`. Turn on Auto-fix with `set_monitor` and end your turn. The
+  app wakes you on CI failures, conflicts, and comments. Never turn on
+  auto-merge unless the user asked.
+- **Anywhere else:** Run `scripts/pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]`
   from this skill's directory (exit 0 = ready/merged, 1 = needs action, 2 = bad
   input).
 
